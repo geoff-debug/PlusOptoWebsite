@@ -6,6 +6,13 @@ const path = require('path');
 const SITE_URL = 'https://www.plusopto.com';
 const BASE_DIR = __dirname;
 
+// Cloudflare serves pages without the .html extension (x.html redirects to /x),
+// so canonical, sitemap and schema URLs use the clean form. index.html is /.
+function pageUrl(filename) {
+  const clean = filename.replace(/\.html$/, '');
+  return clean === 'index' ? `${SITE_URL}/` : `${SITE_URL}/${clean}`;
+}
+
 // ---------------------------------------------------------------------------
 // HTML helpers
 // ---------------------------------------------------------------------------
@@ -114,7 +121,7 @@ function buildHomeLD(description) {
           '@type': 'SearchAction',
           target: {
             '@type': 'EntryPoint',
-            urlTemplate: `${SITE_URL}/index.html?q={search_term_string}`,
+            urlTemplate: `${SITE_URL}/?q={search_term_string}`,
           },
           'query-input': 'required name=search_term_string',
         },
@@ -124,14 +131,14 @@ function buildHomeLD(description) {
 }
 
 function buildProductLD(filename, name, description, image, breadcrumbCategory) {
-  const url = `${SITE_URL}/${filename}`;
+  const url = pageUrl(filename);
   const imageUrl = image
     ? image.startsWith('http') ? image : `${SITE_URL}/${image}`
     : `${SITE_URL}/assets/plusopto-logo.jpg`;
 
   const breadcrumbItems = [
-    { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/index.html` },
-    { '@type': 'ListItem', position: 2, name: 'Products', item: `${SITE_URL}/products.html` },
+    { '@type': 'ListItem', position: 1, name: 'Home', item: pageUrl('index.html') },
+    { '@type': 'ListItem', position: 2, name: 'Products', item: pageUrl('products.html') },
   ];
 
   if (breadcrumbCategory) {
@@ -139,7 +146,7 @@ function buildProductLD(filename, name, description, image, breadcrumbCategory) 
       '@type': 'ListItem',
       position: 3,
       name: breadcrumbCategory.name,
-      item: `${SITE_URL}/${breadcrumbCategory.href}`,
+      item: pageUrl(breadcrumbCategory.href),
     });
     breadcrumbItems.push({ '@type': 'ListItem', position: 4, name, item: url });
   } else {
@@ -167,20 +174,20 @@ function buildProductLD(filename, name, description, image, breadcrumbCategory) 
 }
 
 function buildCategoryLD(filename, name) {
-  const url = `${SITE_URL}/${filename}`;
+  const url = pageUrl(filename);
   return {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/index.html` },
-      { '@type': 'ListItem', position: 2, name: 'Products', item: `${SITE_URL}/products.html` },
+      { '@type': 'ListItem', position: 1, name: 'Home', item: pageUrl('index.html') },
+      { '@type': 'ListItem', position: 2, name: 'Products', item: pageUrl('products.html') },
       { '@type': 'ListItem', position: 3, name, item: url },
     ],
   };
 }
 
 function buildBlogLD(filename, title, description, datePublished) {
-  const url = `${SITE_URL}/${filename}`;
+  const url = pageUrl(filename);
   const org = {
     '@type': 'Organization',
     name: 'Plus Opto',
@@ -226,7 +233,7 @@ function processFile(filename) {
   let html = fs.readFileSync(filePath, 'utf8');
 
   const pageType = getPageType(filename);
-  const url = `${SITE_URL}/${filename}`;
+  const url = pageUrl(filename);
   const title = extractTitle(html);
   const description = extractDescription(html);
 
@@ -286,7 +293,7 @@ function buildSitemap(pages) {
       const lastmod = p.mtime.toISOString().split('T')[0];
       return [
         '  <url>',
-        `    <loc>${SITE_URL}/${p.filename}</loc>`,
+        `    <loc>${pageUrl(p.filename)}</loc>`,
         `    <lastmod>${lastmod}</lastmod>`,
         `    <changefreq>${changefreq}</changefreq>`,
         `    <priority>${priority}</priority>`,
