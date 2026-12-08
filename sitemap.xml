@@ -1495,6 +1495,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://www.plusopto.com/product-smd-led-right-angle-plcc2</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.plusopto.com/product-smd-led-plcc4-3528</loc>
     <lastmod>2026-09-15</lastmod>
     <changefreq>monthly</changefreq>
@@ -1520,7 +1526,7 @@
   </url>
   <url>
     <loc>https://www.plusopto.com/product-smd-lowpower-plcc-leds</loc>
-    <lastmod>2026-09-15</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
