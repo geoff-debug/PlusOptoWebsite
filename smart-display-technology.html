@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Display Technology — Plus Opto</title>
+  <meta name="description" content="How Winstar colour TFT smart displays work: built-in firmware, UART, RS485 Modbus and CAN bus interfaces, GUI Builder tools and applications. Supplied by Plus Opto." />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <link rel="stylesheet" href="css/plusopto.css" />
+  <link rel="icon" href="assets/plusopto-logo.jpg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Plus Opto" />
+  <meta property="og:title" content="Smart Display Technology — Plus Opto" />
+  <meta property="og:description" content="How Winstar colour TFT smart displays work: built-in firmware, UART, RS485 Modbus and CAN bus interfaces, GUI Builder tools and applications. Supplied by Plus Opto." />
+  <meta property="og:url" content="https://www.plusopto.com/smart-display-technology" />
+  <meta property="og:image" content="https://www.plusopto.com/assets/img/Smart-display-group.jpg" />
+  <meta property="og:locale" content="en_GB" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@plusopto" />
+  <meta name="twitter:title" content="Smart Display Technology — Plus Opto" />
+  <meta name="twitter:description" content="How Winstar colour TFT smart displays work: built-in firmware, UART, RS485 Modbus and CAN bus interfaces, GUI Builder tools and applications. Supplied by Plus Opto." />
+  <meta name="twitter:image" content="https://www.plusopto.com/assets/img/Smart-display-group.jpg" />
+  <link rel="canonical" href="https://www.plusopto.com/smart-display-technology" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://www.plusopto.com/smart-display-technology#webpage",
+      "url": "https://www.plusopto.com/smart-display-technology",
+      "name": "Smart Display Technology — Plus Opto",
+      "description": "How Winstar colour TFT smart displays work: built-in firmware, UART, RS485 Modbus and CAN bus interfaces, GUI Builder tools and applications. Supplied by Plus Opto.",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "Plus Opto",
+        "url": "https://www.plusopto.com/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.plusopto.com/smart-display-technology#breadcrumb",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.plusopto.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Products", "item": "https://www.plusopto.com/products" },
+        { "@type": "ListItem", "position": 3, "name": "Display Solutions", "item": "https://www.plusopto.com/category-display-solutions" },
+        { "@type": "ListItem", "position": 4, "name": "Smart Displays", "item": "https://www.plusopto.com/product-smart-displays-overview" },
+        { "@type": "ListItem", "position": 5, "name": "Colour TFT Smart Displays", "item": "https://www.plusopto.com/product-smart-displays" },
+        { "@type": "ListItem", "position": 6, "name": "Smart Display Technology", "item": "https://www.plusopto.com/smart-display-technology" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.plusopto.com/smart-display-technology#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is the difference between a smart display and a standard TFT module?",
+          "acceptedAnswer": { "@type": "Answer", "text": "A standard TFT module needs a host processor with a display controller to drive it pixel by pixel. A smart display has its own processor, memory and firmware on board, so the host only sends short commands over a serial bus and the display draws the screen and reports touch events itself." }
+        },
+        {
+          "@type": "Question",
+          "name": "Which interface should I choose: UART, RS485 or CAN?",
+          "acceptedAnswer": { "@type": "Answer", "text": "UART is the simplest choice when the display sits close to the host microcontroller. RS485 with Modbus suits industrial systems and longer cable runs, and fits easily into existing PLC and Modbus networks. CAN bus is the natural choice for vehicles, machinery and systems that already use CAN, with CANopen or custom CAN ID protocols." }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need to write code to create the user interface?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Not for basic interfaces. The Winstar GUI Builder lets you design screens by drag and drop and simulate them on a PC in real time. For more advanced designs, development is also supported with TouchGFX and the STM32Cube tool set." }
+        },
+        {
+          "@type": "Question",
+          "name": "What host systems can control a smart display?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Any device that can talk over the chosen interface: a microcontroller, a single board computer, a Raspberry Pi (with PiCAN2 for CAN models) or a PC using a USB to RS485 or USB to CAN adapter." }
+        },
+        {
+          "@type": "Question",
+          "name": "Are versions available for harsh environments?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. A 7\" CAN bus smart display is available in an IP54-rated dustproof and water-resistant housing, and wide temperature options are available for automotive, marine, power generation and oil and gas applications." }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <div class="topbar py-2">
+    <div class="container d-flex align-items-center justify-content-between">
+      <div class="d-flex align-items-center gap-3">
+        <a href="tel:+441942671122" class="d-flex align-items-center gap-2">
+          <i class="bi bi-telephone-fill" style="font-size:.8rem;"></i>+44 (0) 1942 671122
+        </a>
+        <a href="mailto:sales@plusopto.co.uk" class="topbar-email d-none d-sm-flex align-items-center gap-2">
+          <i class="bi bi-envelope-fill" style="font-size:.8rem;"></i>sales@plusopto.co.uk
+        </a>
+      </div>
+      <a href="contact.html" class="btn btn-teal btn-sm px-3 py-1" style="font-size:.8rem;">Request a Quote</a>
+    </div>
+  </div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg site-navbar sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <img src="assets/plusopto-logo.jpg" alt="Plus Opto" height="62" />
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-label="Toggle navigation">
+        <i class="bi bi-list fs-4"></i>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle active" href="products.html" role="button" data-bs-toggle="dropdown">Products</a>
+            <ul class="dropdown-menu" id="navCategoryDropdown">
+              <li><a class="dropdown-item" href="category-display-solutions.html">Display Solutions</a></li>
+              <li><a class="dropdown-item" href="category-led-components.html">LED Components</a></li>
+              <li><a class="dropdown-item" href="category-led-drivers.html">LED Drivers</a></li>
+              <li><a class="dropdown-item" href="category-led-controllers.html">LED Controllers</a></li>
+              <li><a class="dropdown-item" href="category-led-assemblies.html">LED Assemblies &amp; Light Engines</a></li>
+              <li><a class="dropdown-item" href="category-connected-lighting.html">Connected Lighting</a></li>
+              <li><a class="dropdown-item" href="category-led-interconnection.html">LED Interconnection</a></li>
+              <li><a class="dropdown-item" href="category-led-strips.html">LED Strips &amp; Modules</a></li>
+              <li><a class="dropdown-item" href="category-semiconductors.html">Semiconductors</a></li>
+            </ul>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="about.html" role="button" data-bs-toggle="dropdown">About</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="about.html">About Us</a></li>
+              <li><a class="dropdown-item" href="suppliers.html">Our Suppliers</a></li>
+              <li><a class="dropdown-item" href="contact.html">Contact</a></li>
+              <li><a class="dropdown-item" href="careers.html">Careers</a></li>
+            </ul>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        </ul>
+        <div class="nav-search-wrap d-none d-lg-block">
+          <i class="bi bi-search search-icon"></i>
+          <input type="search" class="nav-search" placeholder="Search products…" aria-label="Search" autocomplete="off" />
+          <div class="search-results" id="searchResults" role="listbox" aria-label="Search results"></div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- CATEGORY HERO -->
+  <div style="position:relative;height:350px;">
+    <img src="assets/cat-displays.jpg" alt="Smart Display Technology" style="width:100%;height:100%;object-fit:cover;" />
+    <div style="position:absolute;inset:0;background:linear-gradient(to right,rgba(17,38,56,.92) 0%,rgba(17,38,56,.7) 50%,rgba(17,38,56,.35) 100%);"></div>
+    <div style="position:absolute;inset:0;display:flex;align-items:center;">
+      <div class="container">
+        <nav aria-label="breadcrumb" class="breadcrumb-dark mb-3">
+          <ol class="breadcrumb mb-0" style="--bs-breadcrumb-divider-color:rgba(210,228,245,0.4);--bs-breadcrumb-item-active-color:rgba(210,228,245,0.75);">
+            <li class="breadcrumb-item"><a href="index.html" style="color:#30e8d9;text-decoration:none;">Home</a></li>
+            <li class="breadcrumb-item"><a href="products.html" style="color:#30e8d9;text-decoration:none;">Products</a></li>
+            <li class="breadcrumb-item"><a href="category-display-solutions.html" style="color:#30e8d9;text-decoration:none;">Display Solutions</a></li>
+            <li class="breadcrumb-item"><a href="product-smart-displays-overview.html" style="color:#30e8d9;text-decoration:none;">Smart Displays</a></li>
+            <li class="breadcrumb-item"><a href="product-smart-displays.html" style="color:#30e8d9;text-decoration:none;">Colour TFT Smart Displays</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Smart Display Technology</li>
+          </ol>
+        </nav>
+        <h1 style="font-family:'Outfit',sans-serif;font-size:clamp(1.75rem,4vw,2.5rem);font-weight:700;color:#fff;margin-bottom:.5rem;">Smart Display Technology</h1>
+        <p style="color:rgba(210,228,245,.8);max-width:600px;margin:0;">Colour TFT smart displays from 3.9&quot; to 10.1&quot; with built-in firmware and UART, RS485 or CAN bus interfaces. Find out how smart displays work, how to choose an interface and how they cut HMI development time.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- OVERVIEW -->
+  <section class="py-5">
+    <div class="container">
+      <div class="row g-4 g-lg-5">
+        <div class="col-12 col-lg-8">
+
+          <div class="border rounded-3 p-4 bg-white mb-5 text-center" style="box-shadow:0 4px 20px -4px rgba(17,38,56,.08);">
+            <img src="assets/img/Smart-display-group.jpg" alt="Winstar Colour TFT Smart Displays" class="img-fluid" style="max-height:360px;object-fit:contain;" />
+          </div>
+
+          <h2 class="fw-bold mb-3" style="font-family:'Outfit',sans-serif;color:#112638;">Overview</h2>
+          <div class="text-muted lh-lg mb-4">
+            <p>A smart display is a colour TFT LCD with its own processor, memory and firmware built onto the module. Instead of driving the panel pixel by pixel from a graphics controller, your host system sends short commands over a simple serial bus, and the display renders the screen, handles the touch panel and reports touch events back. The result is a full colour, touch-enabled HMI that can be added to a product with very little host processing power or display expertise.</p>
+            <p>As the authorised distributor for Winstar Display Corporation we offer Colour TFT Smart Displays from 3.9&quot; to 10.1&quot; with UART, RS485 (Modbus) and CAN bus (CANopen and custom CAN ID) interfaces. Most models use IPS panels with capacitive touch, several add GPIO for direct control of external devices, and a 7&quot; version is available in an IP54-rated dustproof housing.</p>
+          </div>
+
+          <div class="row g-3">
+            <div class="col-12 col-sm-6">
+              <div class="d-flex align-items-start gap-3">
+                <i class="bi bi-check-circle-fill text-teal mt-1" style="font-size:1.1rem;flex-shrink:0;"></i>
+                <p class="text-muted mb-0">Sizes from 3.9&quot; to 10.1&quot;</p>
+              </div>
+            </div>
+            <div class="col-12 col-sm-6">
+              <div class="d-flex align-items-start gap-3">
+                <i class="bi bi-check-circle-fill text-teal mt-1" style="font-size:1.1rem;flex-shrink:0;"></i>
+                <p class="text-muted mb-0">Built-in firmware and pre-loaded UI objects</p>
+              </div>
+            </div>
+            <div class="col-12 col-sm-6">
+              <div class="d-flex align-items-start gap-3">
+                <i class="bi bi-check-circle-fill text-teal mt-1" style="font-size:1.1rem;flex-shrink:0;"></i>
+                <p class="text-muted mb-0">UART, RS485 Modbus and CAN bus interfaces</p>
+              </div>
+            </div>
+            <div class="col-12 col-sm-6">
+              <div class="d-flex align-items-start gap-3">
+                <i class="bi bi-check-circle-fill text-teal mt-1" style="font-size:1.1rem;flex-shrink:0;"></i>
+                <p class="text-muted mb-0">IPS panels with capacitive touch</p>
+              </div>
+            </div>
+            <div class="col-12 col-sm-6">
+              <div class="d-flex align-items-start gap-3">
+                <i class="bi bi-check-circle-fill text-teal mt-1" style="font-size:1.1rem;flex-shrink:0;"></i>
+                <p class="text-muted mb-0">GPIO options, up to 8 bi-directional channels</p>
+              </div>
+            </div>
+            <div class="col-12 col-sm-6">
+              <div class="d-flex align-items-start gap-3">
+                <i class="bi bi-check-circle-fill text-teal mt-1" style="font-size:1.1rem;flex-shrink:0;"></i>
+                <p class="text-muted mb-0">No-code GUI design with Winstar GUI Builder</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="col-12 col-lg-4 product-sidebar">
+          <div class="sticky-top">
+            <div class="sidebar-card mb-4">
+              <h3 class="fw-semibold mb-4" style="font-family:'Outfit',sans-serif;font-size:1.05rem;color:#1a2b3c;">Product Resources</h3>
+              <a href="contact.html" class="btn btn-teal w-100 mb-2">Request a Quote</a>
+              <a href="contact.html" class="btn btn-outline-teal w-100">Technical Enquiry</a>
+            </div>
+            <div class="sidebar-card mb-4">
+              <h3 class="fw-semibold mb-3" style="font-family:'Outfit',sans-serif;font-size:1.05rem;color:#1a2b3c;">Smart Range at a Glance</h3>
+              <ul class="list-unstyled spec-mini-list mb-0">
+                <li>Sizes: <span>3.9&quot; to 10.1&quot;</span></li>
+                <li>Panel type: <span>IPS on most models</span></li>
+                <li>Interfaces: <span>UART, RS485, CAN</span></li>
+                <li>Protocols: <span>Modbus, CANopen, custom CAN ID</span></li>
+                <li>Touch: <span>Capacitive (PCAP)</span></li>
+                <li>GPIO: <span>Selected models</span></li>
+                <li>Housing: <span>IP54 option (7&quot; CAN)</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="py-5 bg-po-muted">
+    <div class="container">
+      <div class="row g-4 g-lg-5 align-items-center">
+        <div class="col-12 col-lg-5">
+          <h2 class="fw-bold mb-3" style="font-family:'Outfit',sans-serif;color:#112638;">How a Smart Display Works</h2>
+          <div class="text-muted lh-lg">
+            <p>With a standard TFT module, the host processor needs an LCD controller, a frame buffer and a graphics library, and it has to redraw the screen and scan the touch panel itself. A smart display moves all of that onto the module.</p>
+            <p class="mb-0">Screens, images and UI objects such as buttons, gauges and sliders are designed on a PC and stored in the display's own memory. The smart display acts as a slave device: the host, as master, sends a command to change a page or update a value, the on-board firmware renders it, and touch events are returned to the host as protocol objects. Your application code only needs to send and receive short messages.</p>
+          </div>
+        </div>
+        <div class="col-12 col-lg-7">
+          <div class="border rounded-3 p-4 bg-white text-center" style="box-shadow:0 4px 20px -4px rgba(17,38,56,.08);">
+            <svg viewBox="0 0 640 300" role="img" aria-labelledby="smartDiagTitle" style="width:100%;height:auto;display:block;">
+              <title id="smartDiagTitle">A host controller sends commands over UART, RS485 or CAN to a smart display, which renders the screen and returns touch events</title>
+              <defs>
+                <marker id="arwSmart" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#183858"/></marker>
+                <marker id="arwSmartT" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1fada1"/></marker>
+              </defs>
+              <!-- host -->
+              <rect x="30" y="80" width="150" height="130" rx="8" fill="#e8eef4" stroke="#b7c6d3"/>
+              <g font-family="Outfit, system-ui, sans-serif" text-anchor="middle">
+                <text x="105" y="112" font-size="15" font-weight="600" fill="#112638">Host (Master)</text>
+                <text x="105" y="140" font-size="12" fill="#6b7f8e">MCU, SBC,</text>
+                <text x="105" y="158" font-size="12" fill="#6b7f8e">Raspberry Pi</text>
+                <text x="105" y="176" font-size="12" fill="#6b7f8e">or PC</text>
+              </g>
+              <!-- bus -->
+              <path d="M188 130 H330" stroke="#183858" stroke-width="2.5" fill="none" marker-end="url(#arwSmart)"/>
+              <path d="M330 170 H188" stroke="#1fada1" stroke-width="2.5" fill="none" marker-end="url(#arwSmartT)"/>
+              <g font-family="Outfit, system-ui, sans-serif" text-anchor="middle">
+                <text x="259" y="120" font-size="12" font-weight="600" fill="#183858">Commands</text>
+                <text x="259" y="190" font-size="12" font-weight="600" fill="#1fada1">Touch events</text>
+                <text x="259" y="236" font-size="12" fill="#6b7f8e">UART / RS485 / CAN</text>
+              </g>
+              <!-- smart display -->
+              <rect x="340" y="40" width="270" height="220" rx="8" fill="#112638"/>
+              <rect x="352" y="52" width="246" height="130" rx="3" fill="#1fada1"/>
+              <g font-family="Outfit, system-ui, sans-serif" fill="#ffffff" font-weight="600" text-anchor="middle">
+                <text x="475" y="96" font-size="22">72%</text>
+                <text x="475" y="118" font-size="11">Tank Level</text>
+              </g>
+              <rect x="372" y="140" width="80" height="28" rx="5" fill="#ffffff" opacity=".9"/>
+              <rect x="498" y="140" width="80" height="28" rx="5" fill="#ffffff" opacity=".9"/>
+              <g font-family="Outfit, system-ui, sans-serif" font-size="12" font-weight="600" fill="#112638" text-anchor="middle">
+                <text x="412" y="159">START</text>
+                <text x="538" y="159">STOP</text>
+              </g>
+              <g font-family="Outfit, system-ui, sans-serif" text-anchor="middle">
+                <rect x="352" y="194" width="118" height="54" rx="4" fill="#183858"/>
+                <rect x="480" y="194" width="118" height="54" rx="4" fill="#183858"/>
+                <text x="411" y="216" font-size="11" font-weight="600" fill="#ffffff">Processor &amp;</text>
+                <text x="411" y="232" font-size="11" font-weight="600" fill="#ffffff">Firmware</text>
+                <text x="539" y="216" font-size="11" font-weight="600" fill="#ffffff">Stored screens</text>
+                <text x="539" y="232" font-size="11" font-weight="600" fill="#ffffff">&amp; UI objects</text>
+              </g>
+              <text x="475" y="284" text-anchor="middle" font-family="Outfit, system-ui, sans-serif" font-size="13" font-weight="600" fill="#112638">Smart Display (Slave)</text>
+            </svg>
+            <p class="text-muted mb-0 mt-3" style="font-size:.8125rem;">Simplified illustration: the host sends short commands and the smart display renders the interface and reports touch events</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ADVANTAGES -->
+  <section class="py-5">
+    <div class="container">
+      <div class="text-center mb-5">
+        <h2 class="fw-bold" style="font-family:'Outfit',sans-serif;color:#112638;">Advantages of Smart Displays</h2>
+        <p class="text-muted mx-auto" style="max-width:580px;">Why designers choose a smart display to add a colour touch interface quickly</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="value-card">
+            <div class="mb-3 text-teal" style="font-size:2rem;"><i class="bi bi-lightning-charge-fill"></i></div>
+            <h3>Faster Time to Market</h3>
+            <p>Built-in firmware and pre-loaded UI objects mean a working touch interface in days rather than months of graphics driver development.</p>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="value-card">
+            <div class="mb-3 text-teal" style="font-size:2rem;"><i class="bi bi-cpu-fill"></i></div>
+            <h3>Low Host Overhead</h3>
+            <p>No LCD controller, frame buffer or graphics library needed on the host. A small microcontroller with a serial port is enough.</p>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="value-card">
+            <div class="mb-3 text-teal" style="font-size:2rem;"><i class="bi bi-diagram-3-fill"></i></div>
+            <h3>Industrial Interfaces</h3>
+            <p>UART, RS485 Modbus and CAN bus with CANopen or custom CAN ID protocols fit straight into existing control systems.</p>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="value-card">
+            <div class="mb-3 text-teal" style="font-size:2rem;"><i class="bi bi-ui-checks-grid"></i></div>
+            <h3>No-Code GUI Design</h3>
+            <p>Winstar GUI Builder offers drag and drop screen design with real-time simulation on a PC, with TouchGFX and STM32Cube for advanced work.</p>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="value-card">
+            <div class="mb-3 text-teal" style="font-size:2rem;"><i class="bi bi-toggles"></i></div>
+            <h3>GPIO Control</h3>
+            <p>Selected models add GPIO, up to 8 bi-directional channels, so the display can read inputs or switch outputs directly.</p>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="value-card">
+            <div class="mb-3 text-teal" style="font-size:2rem;"><i class="bi bi-shield-fill-check"></i></div>
+            <h3>Built for Industry</h3>
+            <p>IPS panels with capacitive touch on robust 4-layer FR4 PCBs, with an IP54-rated dustproof housing and wide temperature options.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERFACES -->
+  <section class="py-5 bg-po-muted">
+    <div class="container">
+      <div class="row g-4 g-lg-5 align-items-center">
+        <div class="col-12 col-lg-5">
+          <h2 class="fw-bold mb-3" style="font-family:'Outfit',sans-serif;color:#112638;">Choosing an Interface</h2>
+          <div class="text-muted lh-lg mb-4">
+            <p>The right interface depends on cable length, noise environment and the network already in your system. UART is the simplest option when the display sits close to the host. RS485 with the Modbus protocol is well suited to industrial equipment and longer cable runs. CAN bus is robust in electrically noisy environments and is the natural choice for vehicles and machinery, with CANopen or custom CAN ID protocols.</p>
+            <p class="mb-0">Our engineers can help match a smart display and interface to your host system and arrange samples.</p>
+          </div>
+          <a href="contact.html" class="btn btn-navy px-4">Ask Our Engineers</a>
+        </div>
+        <div class="col-12 col-lg-7">
+          <div class="border rounded-3 bg-white table-responsive" style="box-shadow:0 4px 20px -4px rgba(17,38,56,.08);">
+            <table class="table product-spec-table mb-0">
+              <thead>
+                <tr>
+                  <th scope="col" style="font-family:'Outfit',sans-serif;font-size:.875rem;color:#112638;padding:.75rem;border-color:#e4eaf0;">Interface</th>
+                  <th scope="col" style="font-family:'Outfit',sans-serif;font-size:.875rem;color:#112638;padding:.75rem;border-color:#e4eaf0;">Typical Displays</th>
+                  <th scope="col" style="font-family:'Outfit',sans-serif;font-size:.875rem;color:#1fada1;padding:.75rem;border-color:#e4eaf0;">Best Suited To</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>UART</td><td class="text-muted">3.9&quot;, 7.0&quot;, 10.1&quot; with GPIO</td><td class="fw-medium">MCUs and SBCs, short connections</td></tr>
+                <tr><td>RS485 (Modbus)</td><td class="text-muted">4.3&quot;, 5.0&quot;, 7.0&quot; with PCAP</td><td class="fw-medium">Industrial control, PLCs, longer cable runs</td></tr>
+                <tr><td>CAN bus</td><td class="text-muted">5.0&quot;, 7.0&quot; IP54 dustproof</td><td class="fw-medium">Vehicles, machinery, noisy environments</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RANGE TABLE -->
+  <section class="py-5">
+    <div class="container">
+      <div class="text-center mb-5">
+        <h2 class="fw-bold" style="font-family:'Outfit',sans-serif;color:#112638;">Colour TFT Smart Display Range</h2>
+        <p class="text-muted mx-auto" style="max-width:580px;">Compare our smart displays by size, interface and features</p>
+      </div>
+      <div class="border rounded-3 bg-white table-responsive" style="box-shadow:0 4px 20px -4px rgba(17,38,56,.08);">
+        <table class="table product-spec-table mb-0">
+          <thead>
+            <tr>
+              <th scope="col" style="font-family:'Outfit',sans-serif;font-size:.875rem;color:#112638;padding:.75rem;border-color:#e4eaf0;">Model</th>
+              <th scope="col" style="font-family:'Outfit',sans-serif;font-size:.875rem;color:#112638;padding:.75rem;border-color:#e4eaf0;">Size</th>
+              <th scope="col" style="font-family:'Outfit',sans-serif;font-size:.875rem;color:#112638;padding:.75rem;border-color:#e4eaf0;">Interface</th>
+              <th scope="col" style="font-family:'Outfit',sans-serif;font-size:.875rem;color:#112638;padding:.75rem;border-color:#e4eaf0;">Features</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>WL0F00039000FGFAASA00</td><td>3.9&quot;</td><td class="text-muted">UART</td><td class="text-muted">Bar-type IPS, capacitive touch, GPIO</td></tr>
+            <tr><td>WL0F00043000WGDACSA00</td><td>4.3&quot;</td><td class="text-muted">RS485 (Modbus)</td><td class="text-muted">IPS, PCAP, 8-channel GPIO, wide temperature</td></tr>
+            <tr><td>WL0F00050000FGDADSA00</td><td>5.0&quot;</td><td class="text-muted">RS485 (Modbus)</td><td class="text-muted">IPS, PCAP, 8-channel GPIO, wide temperature</td></tr>
+            <tr><td>WL0F00050000FGAAASA00</td><td>5.0&quot;</td><td class="text-muted">CAN bus</td><td class="text-muted">Touch event reporting via protocol objects</td></tr>
+            <tr><td>WL0F0007000A8GDACSA01</td><td>7.0&quot;</td><td class="text-muted">RS485 (Modbus)</td><td class="text-muted">IPS, PCAP</td></tr>
+            <tr><td>WL0F0007000A8GFAASA01</td><td>7.0&quot;</td><td class="text-muted">UART</td><td class="text-muted">IPS 1024x600, capacitive touch, GPIO</td></tr>
+            <tr><td>7&quot; Dustproof Smart Display</td><td>7.0&quot;</td><td class="text-muted">CAN bus (custom CAN ID)</td><td class="text-muted">IP54 housing, IPS 1024x600, capacitive touch</td></tr>
+            <tr><td>WL0F00101000JGFAASA01</td><td>10.1&quot;</td><td class="text-muted">UART</td><td class="text-muted">IPS, capacitive touch, GPIO</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="text-muted text-center mt-3 mb-0" style="font-size:.8125rem;">Full specifications are available on each product's datasheet. <a href="product-smart-displays.html" class="fw-semibold" style="color:#1a4870;">View Colour TFT Smart Displays →</a></p>
+    </div>
+  </section>
+
+  <!-- STATS & APPLICATIONS -->
+  <section class="section-navy py-5">
+    <div class="container">
+      <div class="row g-4 text-center mb-5">
+        <div class="col-6 col-md-3">
+          <div class="stat-value" style="font-family:'Outfit',sans-serif;font-size:2.5rem;font-weight:700;color:var(--po-teal-glow);">3.9~10.1&quot;</div>
+          <div style="color:rgba(210,228,245,0.65);font-size:.875rem;margin-top:.35rem;">Display Sizes</div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="stat-value" style="font-family:'Outfit',sans-serif;font-size:2.5rem;font-weight:700;color:var(--po-teal-glow);">3</div>
+          <div style="color:rgba(210,228,245,0.65);font-size:.875rem;margin-top:.35rem;">Interface Options</div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="stat-value" style="font-family:'Outfit',sans-serif;font-size:2.5rem;font-weight:700;color:var(--po-gold);">IP54</div>
+          <div style="color:rgba(210,228,245,0.65);font-size:.875rem;margin-top:.35rem;">Dustproof Option</div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="stat-value" style="font-family:'Outfit',sans-serif;font-size:2.5rem;font-weight:700;color:var(--po-teal-glow);">0</div>
+          <div style="color:rgba(210,228,245,0.65);font-size:.875rem;margin-top:.35rem;">Lines of Code for Basic UIs</div>
+        </div>
+      </div>
+      <div class="text-center mb-5">
+        <h2 class="fw-bold" style="font-family:'Outfit',sans-serif;">Typical Applications</h2>
+        <p class="mx-auto" style="max-width:580px;color:rgba(210,228,245,.75);">Smart displays suit any product that needs a colour touch interface without a complex graphics design</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="highlight-card">
+            <h3><i class="bi bi-gear-wide-connected me-2"></i>Industrial Control &amp; HMI</h3>
+            <p class="mb-0">Machine control panels, PLC front ends and process monitoring on Modbus and CAN networks.</p>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="highlight-card">
+            <h3><i class="bi bi-truck-front-fill me-2"></i>Vehicles &amp; Machinery</h3>
+            <p class="mb-0">Dashboards and operator displays for agricultural, construction and specialist vehicles using CAN bus.</p>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="highlight-card">
+            <h3><i class="bi bi-heart-pulse-fill me-2"></i>Medical Equipment</h3>
+            <p class="mb-0">Patient monitoring, infusion and therapy devices needing a clear, responsive touch interface.</p>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="highlight-card">
+            <h3><i class="bi bi-thermometer-half me-2"></i>Building Services &amp; HVAC</h3>
+            <p class="mb-0">Thermostats, heating controllers, EV chargers and energy management panels.</p>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="highlight-card">
+            <h3><i class="bi bi-water me-2"></i>Marine &amp; Energy</h3>
+            <p class="mb-0">Wide temperature options for marine, power generation and oil and gas equipment.</p>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="highlight-card">
+            <h3><i class="bi bi-music-note-beamed me-2"></i>Consumer &amp; Appliances</h3>
+            <p class="mb-0">Coffee machines, fitness equipment, audio products and smart home controllers.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="py-5">
+    <div class="container" style="max-width:760px;">
+      <h2 class="fw-bold mb-4 text-center" style="font-family:'Outfit',sans-serif;color:#112638;">Frequently Asked Questions</h2>
+      <div class="accordion" id="smartFaq" style="--bs-accordion-active-bg:rgba(31,173,161,.08);--bs-accordion-active-color:#112638;--bs-accordion-btn-focus-box-shadow:0 0 0 .2rem rgba(31,173,161,.25);--bs-accordion-border-color:#e4eaf0;--bs-accordion-border-radius:10px;--bs-accordion-inner-border-radius:10px;">
+        <div class="accordion-item">
+          <h3 class="accordion-header"><button class="accordion-button fw-semibold" style="font-family:'Outfit',sans-serif;color:#112638;" type="button" data-bs-toggle="collapse" data-bs-target="#faq1" aria-expanded="true" aria-controls="faq1">What is the difference between a smart display and a standard TFT module?</button></h3>
+          <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#smartFaq"><div class="accordion-body text-muted lh-lg">A standard TFT module needs a host processor with a display controller to drive it pixel by pixel. A smart display has its own processor, memory and firmware on board, so the host only sends short commands over a serial bus and the display draws the screen and reports touch events itself.</div></div>
+        </div>
+        <div class="accordion-item">
+          <h3 class="accordion-header"><button class="accordion-button collapsed fw-semibold" style="font-family:'Outfit',sans-serif;color:#112638;" type="button" data-bs-toggle="collapse" data-bs-target="#faq2" aria-expanded="false" aria-controls="faq2">Which interface should I choose: UART, RS485 or CAN?</button></h3>
+          <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#smartFaq"><div class="accordion-body text-muted lh-lg">UART is the simplest choice when the display sits close to the host microcontroller. RS485 with Modbus suits industrial systems and longer cable runs, and fits easily into existing PLC and Modbus networks. CAN bus is the natural choice for vehicles, machinery and systems that already use CAN, with CANopen or custom CAN ID protocols.</div></div>
+        </div>
+        <div class="accordion-item">
+          <h3 class="accordion-header"><button class="accordion-button collapsed fw-semibold" style="font-family:'Outfit',sans-serif;color:#112638;" type="button" data-bs-toggle="collapse" data-bs-target="#faq3" aria-expanded="false" aria-controls="faq3">Do I need to write code to create the user interface?</button></h3>
+          <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#smartFaq"><div class="accordion-body text-muted lh-lg">Not for basic interfaces. The Winstar GUI Builder lets you design screens by drag and drop and simulate them on a PC in real time. For more advanced designs, development is also supported with TouchGFX and the STM32Cube tool set.</div></div>
+        </div>
+        <div class="accordion-item">
+          <h3 class="accordion-header"><button class="accordion-button collapsed fw-semibold" style="font-family:'Outfit',sans-serif;color:#112638;" type="button" data-bs-toggle="collapse" data-bs-target="#faq4" aria-expanded="false" aria-controls="faq4">What host systems can control a smart display?</button></h3>
+          <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#smartFaq"><div class="accordion-body text-muted lh-lg">Any device that can talk over the chosen interface: a microcontroller, a single board computer, a Raspberry Pi (with PiCAN2 for CAN models) or a PC using a USB to RS485 or USB to CAN adapter.</div></div>
+        </div>
+        <div class="accordion-item">
+          <h3 class="accordion-header"><button class="accordion-button collapsed fw-semibold" style="font-family:'Outfit',sans-serif;color:#112638;" type="button" data-bs-toggle="collapse" data-bs-target="#faq5" aria-expanded="false" aria-controls="faq5">Are versions available for harsh environments?</button></h3>
+          <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#smartFaq"><div class="accordion-body text-muted lh-lg">Yes. A 7&quot; CAN bus smart display is available in an IP54-rated dustproof and water-resistant housing, and wide temperature options are available for automotive, marine, power generation and oil and gas applications. See <a href="wide-temperature-tft-technology.html" class="fw-semibold" style="color:#1a4870;">Wide Temperature TFT Technology →</a></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RELATED PRODUCTS -->
+  <section class="py-5 bg-po-muted">
+    <div class="container">
+      <h2 class="fw-bold mb-4" style="font-family:'Outfit',sans-serif;color:#112638;">Related Products</h2>
+      <div class="row g-4">
+          <div class="col-12 col-sm-6 col-lg-3">
+            <a href="product-smart-displays.html" class="card-product">
+              <div class="card-img-wrap"><img src="assets/img/Smart-display-group.jpg" alt="Colour TFT Smart Displays" loading="lazy" /></div>
+              <div class="card-body"><h3>Colour TFT Smart Displays</h3><span class="read-more">More Information →</span></div>
+            </a>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-3">
+            <a href="product-smart-displays-overview.html" class="card-product">
+              <div class="card-img-wrap"><img src="assets/img/Smart-Displays-Banner.jpg" alt="Smart Displays" loading="lazy" /></div>
+              <div class="card-body"><h3>Smart Displays Overview</h3><span class="read-more">View Details →</span></div>
+            </a>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-3">
+            <a href="ips-tft-technology.html" class="card-product">
+              <div class="card-img-wrap"><img src="assets/img/ips-tft-lcd-group.jpg" alt="IPS TFT Technology" loading="lazy" /></div>
+              <div class="card-body"><h3>IPS TFT Technology</h3><span class="read-more">View Details →</span></div>
+            </a>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-3">
+            <a href="product-tft-lcd-module-customisation.html" class="card-product">
+              <div class="card-img-wrap"><img src="assets/img/WF40CTYAQMNG10.jpg" alt="TFT LCD Module Customisation" loading="lazy" /></div>
+              <div class="card-body"><h3>TFT Module Customisation</h3><span class="read-more">View Details →</span></div>
+            </a>
+          </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-navy py-5">
+    <div class="container text-center">
+      <h2 class="fw-bold mb-3" style="font-family:'Outfit',sans-serif;">Need a Custom Solution?</h2>
+      <p style="color:rgba(210,228,245,.75);max-width:560px;margin:0 auto 1.75rem;">
+        Our engineering team can help specify or develop a custom solution for your exact requirements.
+      </p>
+      <a href="contact.html" class="btn btn-teal btn-lg px-5">Talk to Our Engineers</a>
+    </div>
+  </section>
+
+
+  <!-- FOOTER -->
+  <footer class="site-footer pt-5 pb-4">
+    <div class="container">
+      <div class="row g-5">
+        <div class="col-12 col-md-6 col-lg-3 footer-brand">
+          <img src="assets/Plus_Opto_logo_dark_bg.jpg" alt="Plus Opto" height="53" class="mb-3" />
+          <p>Established in 1994 as a specialist supplier of optoelectronic components. Quality, customer service and technical support.</p>
+          <div class="footer-social mt-2">
+            <a href="https://x.com/plusopto" target="_blank" rel="noopener" aria-label="Plus Opto on X">
+              <i class="bi bi-twitter-x"></i>
+            </a>
+            <a href="https://www.linkedin.com/company/plus-opto-ltd/" target="_blank" rel="noopener" aria-label="Plus Opto on LinkedIn">
+              <i class="bi bi-linkedin"></i>
+            </a>
+          </div>
+          <div class="footer-enews">
+            <hr />
+            <span class="label">Get our e-news</span>
+            <form class="footer-enews-form" action="https://eepurl.com/iMP-aY" method="get" target="_blank" rel="noopener">
+              <input type="email" name="email" placeholder="you@company.com" aria-label="Email address" required />
+              <button type="submit" aria-label="Subscribe"><i class="bi bi-arrow-right"></i></button>
+            </form>
+          </div>
+        </div>
+        <div class="col-6 col-md-3 col-lg-2">
+          <h4>Products</h4>
+          <ul class="list-unstyled">
+          <li class="mb-2"><a href="category-display-solutions.html">Display Solutions</a></li>
+          <li class="mb-2"><a href="category-led-components.html">LED Components</a></li>
+          <li class="mb-2"><a href="category-led-drivers.html">LED Drivers</a></li>
+          <li class="mb-2"><a href="category-led-controllers.html">LED Controllers</a></li>
+          <li class="mb-2"><a href="category-led-assemblies.html">LED Assemblies &amp; Light Engines</a></li>
+          <li class="mb-2"><a href="category-connected-lighting.html">Connected Lighting</a></li>
+          <li class="mb-2"><a href="category-led-interconnection.html">LED Interconnection</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-md-3 col-lg-2">
+          <h4>Company</h4>
+          <ul class="list-unstyled">
+            <li class="mb-2"><a href="about.html">About Us</a></li>
+            <li class="mb-2"><a href="blog.html">News &amp; Blog</a></li>
+            <li class="mb-2"><a href="contact.html">Contact Us</a></li>
+            <li class="mb-2"><a href="terms.html">Terms &amp; Conditions</a></li>
+            <li class="mb-2"><a href="privacy.html">Privacy Policy</a></li>
+            <li class="mb-2"><a href="legal-information.html">Legal Information</a></li>
+          </ul>
+        </div>
+        <div class="col-12 col-md-6 col-lg-3">
+          <h4>Contact</h4>
+          <ul class="list-unstyled">
+            <li class="footer-contact-item mb-3"><i class="bi bi-telephone-fill"></i><a href="tel:+441942671122">+44 (0) 1942 671122</a></li>
+            <li class="footer-contact-item mb-3"><i class="bi bi-envelope-fill"></i><a href="mailto:sales@plusopto.co.uk">sales@plusopto.co.uk</a></li><li class="footer-contact-item mb-3"><i class="bi bi-envelope-fill"></i><a href="mailto:accounts@plusopto.co.uk">accounts@plusopto.co.uk</a></li>
+            <li class="footer-contact-item"><i class="bi bi-geo-alt-fill"></i><span>Leigh, Lancashire, UK</span></li>
+          </ul>
+        </div>
+      </div>
+      <hr class="footer-divider" />
+      <p class="mb-1 text-center text-md-start" style="font-size:.75rem;color:rgba(255,255,255,.6);">Registered in England &amp; Wales 02987120 | VAT Number: GB 732 4193 48</p>
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-2 footer-bottom">
+        <p class="mb-0">&copy; 2026 Plus Opto. All rights reserved.</p>
+        <p class="mb-0">The Optoelectronic Specialists</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
