@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Capacitive Touch Screen Technology — Plus Opto</title>
+  <meta name="description" content="How projected capacitive (PCAP) touch screens work, G+G and G+F+F structures compared, and applications. PCAP touch panels from 3.5&quot; to 12.1&quot; supplied by Plus Opto." />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <link rel="stylesheet" href="css/plusopto.css" />
+  <link rel="icon" href="assets/plusopto-logo.jpg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Plus Opto" />
+  <meta property="og:title" content="Capacitive Touch Screen Technology — Plus Opto" />
+  <meta property="og:description" content="How projected capacitive (PCAP) touch screens work, G+G and G+F+F structures compared, and applications. PCAP touch panels from 3.5&quot; to 12.1&quot; supplied by Plus Opto." />
+  <meta property="og:url" content="https://www.plusopto.com/capacitive-touch-screen-technology" />
+  <meta property="og:image" content="https://www.plusopto.com/assets/img/Touch-Screen-group.jpg" />
+  <meta property="og:locale" content="en_GB" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@plusopto" />
+  <meta name="twitter:title" content="Capacitive Touch Screen Technology — Plus Opto" />
+  <meta name="twitter:description" content="How projected capacitive (PCAP) touch screens work, G+G and G+F+F structures compared, and applications. PCAP touch panels from 3.5&quot; to 12.1&quot; supplied by Plus Opto." />
+  <meta name="twitter:image" content="https://www.plusopto.com/assets/img/Touch-Screen-group.jpg" />
+  <link rel="canonical" href="https://www.plusopto.com/capacitive-touch-screen-technology" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://www.plusopto.com/capacitive-touch-screen-technology#webpage",
+      "url": "https://www.plusopto.com/capacitive-touch-screen-technology",
+      "name": "Capacitive Touch Screen Technology — Plus Opto",
+      "description": "How projected capacitive (PCAP) touch screens work, G+G and G+F+F structures compared, and applications. PCAP touch panels from 3.5\" to 12.1\" supplied by Plus Opto.",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "Plus Opto",
+        "url": "https://www.plusopto.com/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.plusopto.com/capacitive-touch-screen-technology#breadcrumb",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.plusopto.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Products", "item": "https://www.plusopto.com/products" },
+        { "@type": "ListItem", "position": 3, "name": "Display Solutions", "item": "https://www.plusopto.com/category-display-solutions" },
+        { "@type": "ListItem", "position": 4, "name": "Capacitive Touch Screens", "item": "https://www.plusopto.com/product-capacitive-touch-screens" },
+        { "@type": "ListItem", "position": 5, "name": "Capacitive Touch Technology", "item": "https://www.plusopto.com/capacitive-touch-screen-technology" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.plusopto.com/capacitive-touch-screen-technology#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is the difference between capacitive and resistive touch screens?",
+          "acceptedAnswer": { "@type": "Answer", "text": "A resistive touch screen detects pressure when two flexible layers are pushed together, giving a low-cost, single-point touch. A projected capacitive (PCAP) touch screen senses the change in capacitance caused by a finger near a grid of transparent electrodes, so it needs no pressure, supports multi-finger gestures, has a hard glass surface and gives better optical clarity." }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I choose a G+G or G+F+F structure?",
+          "acceptedAnswer": { "@type": "Answer", "text": "G+G (glass sensor) gives higher light transmission of around 85 to 90% and suits sizes from 2\" up to 30\". G+F+F (film sensor) is thinner and lighter, with transmission of around 80 to 85%, and is typically used from 2\" to 10.1\". Our standard PCAP range uses a G+G structure." }
+        },
+        {
+          "@type": "Question",
+          "name": "How many touch points are supported?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Our 3.5\" to 7.0\" panels support 5-point touch and our 10.1\" to 12.1\" panels support 10-point touch, enough for pinch, zoom, rotate and multi-finger gestures." }
+        },
+        {
+          "@type": "Question",
+          "name": "What interface does the touch controller use?",
+          "acceptedAnswer": { "@type": "Answer", "text": "The touch controller is mounted on the flexible printed circuit (FPC) and reports touch coordinates to the host. Models such as the 5.0\" and 10.1\" panels use the ST1633i controller with an IIC (I2C) interface. Contact us to confirm the controller and interface for other sizes." }
+        },
+        {
+          "@type": "Question",
+          "name": "Can the cover glass be customised?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. We can supply custom cover glass or plastic cover lenses with your own shape, printed border, logo and thickness, and integrate the touch panel with our TFT display range. See TFT LCD Module Customisation" }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <div class="topbar py-2">
+    <div class="container d-flex align-items-center justify-content-between">
+      <div class="d-flex align-items-center gap-3">
+        <a href="tel:+441942671122" class="d-flex align-items-center gap-2">
+          <i class="bi bi-telephone-fill" style="font-size:.8rem;"></i>+44 (0) 1942 671122
+        </a>
+        <a href="mailto:sales@plusopto.co.uk" class="topbar-email d-none d-sm-flex align-items-center gap-2">
+          <i class="bi bi-envelope-fill" style="font-size:.8rem;"></i>sales@plusopto.co.uk
+        </a>
+      </div>
+      <a href="contact.html" class="btn btn-teal btn-sm px-3 py-1" style="font-size:.8rem;">Request a Quote</a>
+    </div>
+  </div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg site-navbar sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <img src="assets/plusopto-logo.jpg" alt="Plus Opto" height="62" />
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-label="Toggle navigation">
+        <i class="bi bi-list fs-4"></i>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle active" href="products.html" role="button" data-bs-toggle="dropdown">Products</a>
+            <ul class="dropdown-menu" id="navCategoryDropdown">
+              <li><a class="dropdown-item" href="category-display-solutions.html">Display Solutions</a></li>
+              <li><a class="dropdown-item" href="category-led-components.html">LED Components</a></li>
+              <li><a class="dropdown-item" href="category-led-drivers.html">LED Drivers</a></li>
+              <li><a class="dropdown-item" href="category-led-controllers.html">LED Controllers</a></li>
+              <li><a class="dropdown-item" href="category-led-assemblies.html">LED Assemblies &amp; Light Engines</a></li>
+              <li><a class="dropdown-item" href="category-connected-lighting.html">Connected Lighting</a></li>
+              <li><a class="dropdown-item" href="category-led-interconnection.html">LED Interconnection</a></li>
+              <li><a class="dropdown-item" href="category-led-strips.html">LED Strips &amp; Modules</a></li>
+              <li><a class="dropdown-item" href="category-semiconductors.html">Semiconductors</a></li>
+            </ul>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="about.html" role="button" data-bs-toggle="dropdown">About</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="about.html">About Us</a></li>
+              <li><a class="dropdown-item" href="suppliers.html">Our Suppliers</a></li>
+              <li><a class="dropdown-item" href="contact.html">Contact</a></li>
+              <li><a class="dropdown-item" href="careers.html">Careers</a></li>
+            </ul>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        </ul>
+        <div class="nav-search-wrap d-none d-lg-block">
+          <i class="bi bi-search search-icon"></i>
+          <input type="search" class="nav-search" placeholder="Search products…" aria-label="Search" autocomplete="off" />
+          <div class="search-results" id="searchResults" role="listbox" aria-label="Search results"></div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- CATEGORY HERO -->
+  <div style="position:relative;height:350px;">
+    <img src="assets/cat-displays.jpg" alt="Capacitive Touch Screen Technology" style="width:100%;height:100%;object-fit:cover;" />
+    <div style="position:absolute;inset:0;background:linear-gradient(to right,rgba(17,38,56,.92) 0%,rgba(17,38,56,.7) 50%,rgba(17,38,56,.35) 100%);"></div>
+    <div style="position:absolute;inset:0;display:flex;align-items:center;">
+      <div class="container">
+        <nav aria-label="breadcrumb" class="breadcrumb-dark mb-3">
+          <ol class="breadcrumb mb-0" style="--bs-breadcrumb-divider-color:rgba(210,228,245,0.4);--bs-breadcrumb-item-active-color:rgba(210,228,245,0.75);">
+            <li class="breadcrumb-item"><a href="index.html" style="color:#30e8d9;text-decoration:none;">Home</a></li>
+            <li class="breadcrumb-item"><a href="products.html" style="color:#30e8d9;text-decoration:none;">Products</a></li>
+            <li class="breadcrumb-item"><a href="category-display-solutions.html" style="color:#30e8d9;text-decoration:none;">Display Solutions</a></li>
+            <li class="breadcrumb-item"><a href="product-capacitive-touch-screens.html" style="color:#30e8d9;text-decoration:none;">Capacitive Touch Screens</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Capacitive Touch Technology</li>
+          </ol>
+        </nav>
+        <h1 style="font-family:'Outfit',sans-serif;font-size:clamp(1.75rem,4vw,2.5rem);font-weight:700;color:#fff;margin-bottom:.5rem;">Capacitive Touch Screen Technology</h1>
+        <p style="color:rgba(210,228,245,.8);max-width:600px;margin:0;">Projected capacitive (PCAP) touch panels from 3.5&quot; to 12.1&quot; with 5 or 10-point multi-touch and a hard G+G glass surface. Find out how PCAP works, how G+G and G+F+F structures compare and where capacitive touch makes the difference.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- OVERVIEW -->
+  <section class="py-5">
+    <div class="container">
+      <div class="row g-4 g-lg-5">
+        <div class="col-12 col-lg-8">
+
+          <div class="border rounded-3 p-4 bg-white mb-5 text-center" style="box-shadow:0 4px 20px -4px rgba(17,38,56,.08);">
+            <img src="assets/img/Touch-Screen-group.jpg" alt="Projected Capacitive Touch Screen Panels" class="img-fluid" style="max-height:360px;object-fit:contain;" />
+          </div>
+
+          <h2 class="fw-bold mb-3" style="font-family:'Outfit',sans-serif;color:#112638;">Overview</h2>
+          <div class="text-muted lh-lg mb-4">
+            <p>A projected capacitive touch screen, usually called PCAP or PCT, is a transparent sensor placed over a display that detects a finger by the small change in capacitance it causes in a grid of electrodes. Because it senses rather than relies on pressure, a PCAP panel responds to the lightest touch, tracks several fingers at once and sits behind a hard, scratch-resistant cover glass. It is the same technology used in smartphones and tablets, and it is now the standard choice for industrial, medical and consumer HMIs.</p>
+            <p>We offer PCAP touch panels from 3.5&quot; to 12.1&quot; matched to common TFT resolutions from 320x240 to 1280x800. Our standard range uses a G+G (glass+glass) structure with surface hardness of ≥6H (500gf), 5-point touch up to 7.0&quot; and 10-point touch from 10.1&quot;, and we can supply custom cover glass and full display integration.</p>
+          </div>
+
+          <div class="row g-3">
+            <div class="col-12 col-sm-6">
+              <div class="d-flex align-items-start gap-3">
+                <i class="bi bi-check-circle-fill text-teal mt-1" style="font-size:1.1rem;flex-shrink:0;"></i>
+                <p class="text-muted mb-0">Sizes from 3.5&quot; to 12.1&quot;</p>
+              </div>
+            </div>
+            <div class="col-12 col-sm-6">
+              <div class="d-flex align-items-start gap-3">
+                <i class="bi bi-check-circle-fill text-teal mt-1" style="font-size:1.1rem;flex-shrink:0;"></i>
+                <p class="text-muted mb-0">Matched to TFTs from 320x240 to 1280x800</p>
+              </div>
+            </div>
+            <div class="col-12 col-sm-6">
+              <div class="d-flex align-items-start gap-3">
+                <i class="bi bi-check-circle-fill text-teal mt-1" style="font-size:1.1rem;flex-shrink:0;"></i>
+                <p class="text-muted mb-0">5-point or 10-point multi-touch</p>
+              </div>
+            </div>
+            <div class="col-12 col-sm-6">
+              <div class="d-flex align-items-start gap-3">
+                <i class="bi bi-check-circle-fill text-teal mt-1" style="font-size:1.1rem;flex-shrink:0;"></i>
+                <p class="text-muted mb-0">G+G glass structure, ≥6H surface hardness</p>
+              </div>
+            </div>
+            <div class="col-12 col-sm-6">
+              <div class="d-flex align-items-start gap-3">
+                <i class="bi bi-check-circle-fill text-teal mt-1" style="font-size:1.1rem;flex-shrink:0;"></i>
+                <p class="text-muted mb-0">On-board touch controller with IIC interface</p>
+              </div>
+            </div>
+            <div class="col-12 col-sm-6">
+              <div class="d-flex align-items-start gap-3">
+                <i class="bi bi-check-circle-fill text-teal mt-1" style="font-size:1.1rem;flex-shrink:0;"></i>
+                <p class="text-muted mb-0">Custom cover glass and display integration</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="col-12 col-lg-4 product-sidebar">
+          <div class="sticky-top">
+            <div class="sidebar-card mb-4">
+              <h3 class="fw-semibold mb-4" style="font-family:'Outfit',sans-serif;font-size:1.05rem;color:#1a2b3c;">Product Resources</h3>
+              <a href="contact.html" class="btn btn-teal w-100 mb-2">Request a Quote</a>
+              <a href="contact.html" class="btn btn-outline-teal w-100">Technical Enquiry</a>
+            </div>
+            <div class="sidebar-card mb-4">
+              <h3 class="fw-semibold mb-3" style="font-family:'Outfit',sans-serif;font-size:1.05rem;color:#1a2b3c;">PCAP Range at a Glance</h3>
+              <ul class="list-unstyled spec-mini-list mb-0">
+                <li>Sizes: <span>3.5&quot; to 12.1&quot;</span></li>
+                <li>Resolution: <span>320x240 to 1280x800</span></li>
+                <li>Touch points: <span>5 (≤7.0&quot;) or 10 (≥10.1&quot;)</span></li>
+                <li>Structure: <span>G+G (glass+glass)</span></li>
+                <li>Surface hardness: <span>≥6H (500gf)</span></li>
+                <li>Interface: <span>IIC (I2C)</span></li>
+                <li>Cover lens: <span>Glass or plastic, custom options</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="py-5 bg-po-muted">
+    <div class="container">
+      <div class="row g-4 g-lg-5 align-items-center">
+        <div class="col-12 col-lg-5">
+          <h2 class="fw-bold mb-3" style="font-family:'Outfit',sans-serif;color:#112638;">How a PCAP Touch Screen Works</h2>
+          <div class="text-muted lh-lg">
+            <p>A PCAP sensor is built from two layers of transparent ITO (indium tin oxide) electrodes, one running along the X axis and one along the Y axis. Laminated together they form a fine grid of sensing points across the whole display area.</p>
+            <p class="mb-0">The touch controller continuously measures the capacitance at every crossing point of the grid. A finger near the surface draws away some of the electric field and changes the capacitance at the nearest points. By measuring these changes across the grid, the controller calculates the position of each finger, even through a thick cover glass, and reports the coordinates to the host processor over IIC.</p>
+          </div>
+        </div>
+        <div class="col-12 col-lg-7">
+          <div class="border rounded-3 p-4 bg-white text-center" style="box-shadow:0 4px 20px -4px rgba(17,38,56,.08);">
+            <img src="assets/img/Touch%20Panel%20diagram1.png" alt="Touch panel structure: X axis and Y axis electrode layers laminated together" class="img-fluid" loading="lazy" />
+            <p class="text-muted mb-0 mt-3" style="font-size:.8125rem;">X and Y axis ITO electrode layers are laminated together to form the touch sensing grid</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ADVANTAGES -->
+  <section class="py-5">
+    <div class="container">
+      <div class="text-center mb-5">
+        <h2 class="fw-bold" style="font-family:'Outfit',sans-serif;color:#112638;">Advantages of Capacitive Touch</h2>
+        <p class="text-muted mx-auto" style="max-width:580px;">Why designers choose PCAP over resistive touch for modern user interfaces</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="value-card">
+            <div class="mb-3 text-teal" style="font-size:2rem;"><i class="bi bi-hand-index-thumb-fill"></i></div>
+            <h3>Multi-Touch Gestures</h3>
+            <p>5 or 10 simultaneous touch points enable pinch, zoom, swipe and rotate gestures that users expect from a smartphone.</p>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="value-card">
+            <div class="mb-3 text-teal" style="font-size:2rem;"><i class="bi bi-brightness-high-fill"></i></div>
+            <h3>Superior Optical Clarity</h3>
+            <p>A G+G sensor transmits around 85 to 90% of the display's light, keeping images bright and sharp with no air gap or flexible top film.</p>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="value-card">
+            <div class="mb-3 text-teal" style="font-size:2rem;"><i class="bi bi-shield-fill-check"></i></div>
+            <h3>Hard, Durable Surface</h3>
+            <p>A tempered glass cover lens with surface hardness of ≥6H (500gf) resists scratches and wear, with no moving layers to fatigue.</p>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="value-card">
+            <div class="mb-3 text-teal" style="font-size:2rem;"><i class="bi bi-feather"></i></div>
+            <h3>Light Touch Response</h3>
+            <p>No pressure is needed. A PCAP panel responds to the lightest touch for a smooth, fast and accurate user experience.</p>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="value-card">
+            <div class="mb-3 text-teal" style="font-size:2rem;"><i class="bi bi-droplet-half"></i></div>
+            <h3>Easy to Clean &amp; Seal</h3>
+            <p>A flat, edge-to-edge glass front is easy to wipe down and to seal into an enclosure, ideal for medical and food environments.</p>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="value-card">
+            <div class="mb-3 text-teal" style="font-size:2rem;"><i class="bi bi-palette-fill"></i></div>
+            <h3>Custom Cover Lens</h3>
+            <p>Cover glass or plastic lenses can be made to your shape and thickness, with printed borders, logos and icons for a branded finish.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STRUCTURE -->
+  <section class="py-5 bg-po-muted">
+    <div class="container">
+      <div class="row g-4 g-lg-5 align-items-center mb-5">
+        <div class="col-12 col-lg-5">
+          <h2 class="fw-bold mb-3" style="font-family:'Outfit',sans-serif;color:#112638;">G+G Touch Panel Structure</h2>
+          <div class="text-muted lh-lg">
+            <p>In a G+G (glass to glass) panel, the X and Y ITO electrode layers are formed on a glass sensor substrate. The sensor is bonded to a tempered glass cover lens with optically clear adhesive (OCA). The complete glass sensor is typically 0.65 to 1.25mm thick, with the cover lens added on top.</p>
+            <p class="mb-0">The touch controller sits on the flexible printed circuit (FPC) that connects the sensor to your electronics, so the host simply reads finished touch coordinates.</p>
+          </div>
+        </div>
+        <div class="col-12 col-lg-7">
+          <div class="border rounded-3 p-4 bg-white text-center" style="box-shadow:0 4px 20px -4px rgba(17,38,56,.08);">
+            <img src="assets/img/Touch%20Panel%20GG%20Structure.png" alt="Glass to glass (GG) touch panel structure: cover lens, OCA, ITO X and Y layers and glass sensor" class="img-fluid" loading="lazy" />
+            <p class="text-muted mb-0 mt-3" style="font-size:.8125rem;">Layer stack of a G+G touch panel: tempered glass cover lens, OCA, ITO X and Y electrodes on a glass sensor</p>
+          </div>
+        </div>
+      </div>
+      <div class="row g-4 g-lg-5 align-items-center">
+        <div class="col-12 col-lg-5 order-lg-2">
+          <h2 class="fw-bold mb-3" style="font-family:'Outfit',sans-serif;color:#112638;">G+G vs G+F+F</h2>
+          <div class="text-muted lh-lg mb-4">
+            <p>The two most common PCAP constructions differ in what carries the electrodes. G+G uses a sensor glass, while G+F+F (glass, film, film) uses two layers of sensor film under the cover glass. G+G gives better light transmission and lower electrode resistance, and scales up to much larger sizes. G+F+F is thinner and lighter. Our standard PCAP range uses the G+G structure.</p>
+          </div>
+          <a href="contact.html" class="btn btn-navy px-4">Ask Our Engineers</a>
+        </div>
+        <div class="col-12 col-lg-7 order-lg-1">
+          <div class="border rounded-3 p-4 bg-white text-center" style="box-shadow:0 4px 20px -4px rgba(17,38,56,.08);">
+            <img src="assets/img/Touch%20Panel%20GG_GF.jpg" alt="Comparison of G-F-F and G-G touch panel stack-ups" class="img-fluid" loading="lazy" />
+            <p class="text-muted mb-0 mt-3" style="font-size:.8125rem;">G+F+F uses two sensor films; G+G uses a single sensor glass</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPARISON TABLE -->
+  <section class="py-5">
+    <div class="container">
+      <div class="text-center mb-5">
+        <h2 class="fw-bold" style="font-family:'Outfit',sans-serif;color:#112638;">G+F+F and G+G Compared</h2>
+        <p class="text-muted mx-auto" style="max-width:580px;">Key differences between the two main PCAP touch panel structures</p>
+      </div>
+      <div class="border rounded-3 bg-white table-responsive mx-auto" style="max-width:900px;box-shadow:0 4px 20px -4px rgba(17,38,56,.08);">
+        <table class="table product-spec-table mb-0">
+          <thead>
+            <tr>
+              <th scope="col" style="font-family:'Outfit',sans-serif;font-size:.875rem;color:#112638;padding:.75rem;border-color:#e4eaf0;">Property</th>
+              <th scope="col" style="font-family:'Outfit',sans-serif;font-size:.875rem;color:#112638;padding:.75rem;border-color:#e4eaf0;">G+F+F</th>
+              <th scope="col" style="font-family:'Outfit',sans-serif;font-size:.875rem;color:#1fada1;padding:.75rem;border-color:#e4eaf0;">G+G</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Electrode resistance</td><td class="text-muted">150Ω</td><td class="fw-medium">80Ω</td></tr>
+            <tr><td>Size range</td><td class="text-muted">2&quot; to 10.1&quot;</td><td class="fw-medium">2&quot; to 30&quot;</td></tr>
+            <tr><td>Light transmission</td><td class="text-muted">Medium, 80% to 85%</td><td class="fw-medium">High, 85% to 90%</td></tr>
+            <tr><td>Thickness</td><td class="text-muted">Thinner</td><td class="fw-medium">Thicker</td></tr>
+            <tr><td>Weight</td><td class="text-muted">Lighter</td><td class="fw-medium">Heavier (two glass layers)</td></tr>
+            <tr><td>Optical bonding</td><td class="text-muted">Film to film lamination</td><td class="fw-medium">Glass to glass lamination</td></tr>
+            <tr><td>Main advantage</td><td class="text-muted">Mature technology, lower design-stage cost</td><td class="fw-medium">Better light transmission</td></tr>
+            <tr><td>Main drawback</td><td class="text-muted">Higher initial investment cost</td><td class="fw-medium">More production processes, heavier</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- RANGE TABLE -->
+  <section class="py-5 bg-po-muted">
+    <div class="container">
+      <div class="text-center mb-5">
+        <h2 class="fw-bold" style="font-family:'Outfit',sans-serif;color:#112638;">PCAP Touch Screen Range</h2>
+        <p class="text-muted mx-auto" style="max-width:580px;">Compare our capacitive touch panels by size, resolution and touch points</p>
+      </div>
+      <div class="border rounded-3 bg-white table-responsive" style="box-shadow:0 4px 20px -4px rgba(17,38,56,.08);">
+        <table class="table product-spec-table mb-0">
+          <thead>
+            <tr>
+              <th scope="col" style="font-family:'Outfit',sans-serif;font-size:.875rem;color:#112638;padding:.75rem;border-color:#e4eaf0;">Model</th>
+              <th scope="col" style="font-family:'Outfit',sans-serif;font-size:.875rem;color:#112638;padding:.75rem;border-color:#e4eaf0;">Size</th>
+              <th scope="col" style="font-family:'Outfit',sans-serif;font-size:.875rem;color:#112638;padding:.75rem;border-color:#e4eaf0;">Resolution</th>
+              <th scope="col" style="font-family:'Outfit',sans-serif;font-size:.875rem;color:#112638;padding:.75rem;border-color:#e4eaf0;">Touch Points</th>
+              <th scope="col" style="font-family:'Outfit',sans-serif;font-size:.875rem;color:#112638;padding:.75rem;border-color:#e4eaf0;">Features</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>DS-CS035DSA-01A</td><td>3.5&quot;</td><td>320x240</td><td class="text-muted">5</td><td class="text-muted">G+G, ≥6H surface hardness</td></tr>
+            <tr><td>DS-CS043DSA-01A</td><td>4.3&quot;</td><td>480x272</td><td class="text-muted">5</td><td class="text-muted">G+G, ≥6H surface hardness</td></tr>
+            <tr><td>DS-CS050DSA-02A</td><td>5.0&quot;</td><td>800x480</td><td class="text-muted">5</td><td class="text-muted">ST1633i controller, IIC interface</td></tr>
+            <tr><td>DS-CS070DSA-01A</td><td>7.0&quot;</td><td>800x480</td><td class="text-muted">5</td><td class="text-muted">G+G, ≥6H surface hardness</td></tr>
+            <tr><td>DS-CS101DLC-01A</td><td>10.1&quot;</td><td>1024x600</td><td class="text-muted">10</td><td class="text-muted">ST1633i controller, IIC interface</td></tr>
+            <tr><td>DS-CS104DLC-01A</td><td>10.4&quot;</td><td>1024x600</td><td class="text-muted">10</td><td class="text-muted">G+G, ≥6H surface hardness</td></tr>
+            <tr><td>DS-CS121DLC-01A</td><td>12.1&quot;</td><td>1280x800</td><td class="text-muted">10</td><td class="text-muted">G+G, ≥6H surface hardness</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="text-muted text-center mt-3 mb-0" style="font-size:.8125rem;">Full specifications are available on each product's datasheet. <a href="product-capacitive-touch-screens.html" class="fw-semibold" style="color:#1a4870;">View Capacitive Touch Screens →</a></p>
+    </div>
+  </section>
+
+  <!-- STATS & APPLICATIONS -->
+  <section class="section-navy py-5">
+    <div class="container">
+      <div class="row g-4 text-center mb-5">
+        <div class="col-6 col-md-3">
+          <div class="stat-value" style="font-family:'Outfit',sans-serif;font-size:2.5rem;font-weight:700;color:var(--po-teal-glow);">3.5~12.1&quot;</div>
+          <div style="color:rgba(210,228,245,0.65);font-size:.875rem;margin-top:.35rem;">Panel Sizes</div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="stat-value" style="font-family:'Outfit',sans-serif;font-size:2.5rem;font-weight:700;color:var(--po-teal-glow);">10</div>
+          <div style="color:rgba(210,228,245,0.65);font-size:.875rem;margin-top:.35rem;">Max Touch Points</div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="stat-value" style="font-family:'Outfit',sans-serif;font-size:2.5rem;font-weight:700;color:var(--po-gold);">≥6H</div>
+          <div style="color:rgba(210,228,245,0.65);font-size:.875rem;margin-top:.35rem;">Surface Hardness</div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="stat-value" style="font-family:'Outfit',sans-serif;font-size:2.5rem;font-weight:700;color:var(--po-teal-glow);">90%</div>
+          <div style="color:rgba(210,228,245,0.65);font-size:.875rem;margin-top:.35rem;">Up to, G+G Transmission</div>
+        </div>
+      </div>
+      <div class="text-center mb-5">
+        <h2 class="fw-bold" style="font-family:'Outfit',sans-serif;">Typical Applications</h2>
+        <p class="mx-auto" style="max-width:580px;color:rgba(210,228,245,.75);">PCAP touch panels suit any product that needs a modern, responsive and durable touch interface</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="highlight-card">
+            <h3><i class="bi bi-gear-wide-connected me-2"></i>Industrial HMI</h3>
+            <p class="mb-0">Machine control panels, process monitoring and factory automation terminals.</p>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="highlight-card">
+            <h3><i class="bi bi-heart-pulse-fill me-2"></i>Medical Devices</h3>
+            <p class="mb-0">Patient monitors and diagnostic equipment with sealed, easy-to-clean glass fronts.</p>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="highlight-card">
+            <h3><i class="bi bi-house-gear-fill me-2"></i>Smart Home &amp; Building Control</h3>
+            <p class="mb-0">Wall-mounted controllers, thermostats, security panels and intercoms.</p>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="highlight-card">
+            <h3><i class="bi bi-ev-station-fill me-2"></i>EV Charging &amp; Kiosks</h3>
+            <p class="mb-0">Public-facing terminals, payment kiosks and charging stations that need a tough surface.</p>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="highlight-card">
+            <h3><i class="bi bi-car-front-fill me-2"></i>Transport &amp; Vehicles</h3>
+            <p class="mb-0">Vehicle infotainment, fleet terminals and passenger information systems.</p>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="highlight-card">
+            <h3><i class="bi bi-cup-hot-fill me-2"></i>Consumer Appliances</h3>
+            <p class="mb-0">Coffee machines, fitness equipment, audio products and white goods.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="py-5">
+    <div class="container" style="max-width:760px;">
+      <h2 class="fw-bold mb-4 text-center" style="font-family:'Outfit',sans-serif;color:#112638;">Frequently Asked Questions</h2>
+      <div class="accordion" id="pcapFaq" style="--bs-accordion-active-bg:rgba(31,173,161,.08);--bs-accordion-active-color:#112638;--bs-accordion-btn-focus-box-shadow:0 0 0 .2rem rgba(31,173,161,.25);--bs-accordion-border-color:#e4eaf0;--bs-accordion-border-radius:10px;--bs-accordion-inner-border-radius:10px;">
+        <div class="accordion-item">
+          <h3 class="accordion-header"><button class="accordion-button fw-semibold" style="font-family:'Outfit',sans-serif;color:#112638;" type="button" data-bs-toggle="collapse" data-bs-target="#faq1" aria-expanded="true" aria-controls="faq1">What is the difference between capacitive and resistive touch screens?</button></h3>
+          <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#pcapFaq"><div class="accordion-body text-muted lh-lg">A resistive touch screen detects pressure when two flexible layers are pushed together, giving a low-cost, single-point touch. A projected capacitive (PCAP) touch screen senses the change in capacitance caused by a finger near a grid of transparent electrodes, so it needs no pressure, supports multi-finger gestures, has a hard glass surface and gives better optical clarity. See <a href="product-resistive-touch-screens-customisation.html" class="fw-semibold" style="color:#1a4870;">Resistive Touch Screens →</a></div></div>
+        </div>
+        <div class="accordion-item">
+          <h3 class="accordion-header"><button class="accordion-button collapsed fw-semibold" style="font-family:'Outfit',sans-serif;color:#112638;" type="button" data-bs-toggle="collapse" data-bs-target="#faq2" aria-expanded="false" aria-controls="faq2">Should I choose a G+G or G+F+F structure?</button></h3>
+          <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#pcapFaq"><div class="accordion-body text-muted lh-lg">G+G (glass sensor) gives higher light transmission of around 85 to 90% and suits sizes from 2&quot; up to 30&quot;. G+F+F (film sensor) is thinner and lighter, with transmission of around 80 to 85%, and is typically used from 2&quot; to 10.1&quot;. Our standard PCAP range uses a G+G structure.</div></div>
+        </div>
+        <div class="accordion-item">
+          <h3 class="accordion-header"><button class="accordion-button collapsed fw-semibold" style="font-family:'Outfit',sans-serif;color:#112638;" type="button" data-bs-toggle="collapse" data-bs-target="#faq3" aria-expanded="false" aria-controls="faq3">How many touch points are supported?</button></h3>
+          <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#pcapFaq"><div class="accordion-body text-muted lh-lg">Our 3.5&quot; to 7.0&quot; panels support 5-point touch and our 10.1&quot; to 12.1&quot; panels support 10-point touch, enough for pinch, zoom, rotate and multi-finger gestures.</div></div>
+        </div>
+        <div class="accordion-item">
+          <h3 class="accordion-header"><button class="accordion-button collapsed fw-semibold" style="font-family:'Outfit',sans-serif;color:#112638;" type="button" data-bs-toggle="collapse" data-bs-target="#faq4" aria-expanded="false" aria-controls="faq4">What interface does the touch controller use?</button></h3>
+          <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#pcapFaq"><div class="accordion-body text-muted lh-lg">The touch controller is mounted on the flexible printed circuit (FPC) and reports touch coordinates to the host. Models such as the 5.0&quot; and 10.1&quot; panels use the ST1633i controller with an IIC (I2C) interface. Contact us to confirm the controller and interface for other sizes.</div></div>
+        </div>
+        <div class="accordion-item">
+          <h3 class="accordion-header"><button class="accordion-button collapsed fw-semibold" style="font-family:'Outfit',sans-serif;color:#112638;" type="button" data-bs-toggle="collapse" data-bs-target="#faq5" aria-expanded="false" aria-controls="faq5">Can the cover glass be customised?</button></h3>
+          <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#pcapFaq"><div class="accordion-body text-muted lh-lg">Yes. We can supply custom cover glass or plastic cover lenses with your own shape, printed border, logo and thickness, and integrate the touch panel with our TFT display range. See <a href="product-tft-lcd-module-customisation.html" class="fw-semibold" style="color:#1a4870;">TFT LCD Module Customisation →</a></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RELATED PRODUCTS -->
+  <section class="py-5 bg-po-muted">
+    <div class="container">
+      <h2 class="fw-bold mb-4" style="font-family:'Outfit',sans-serif;color:#112638;">Related Products</h2>
+      <div class="row g-4">
+          <div class="col-12 col-sm-6 col-lg-3">
+            <a href="product-capacitive-touch-screens.html" class="card-product">
+              <div class="card-img-wrap"><img src="assets/img/Touch-Screen-group.jpg" alt="Capacitive Touch Screens" loading="lazy" /></div>
+              <div class="card-body"><h3>Capacitive Touch Screens</h3><span class="read-more">More Information →</span></div>
+            </a>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-3">
+            <a href="product-touchscreens.html" class="card-product">
+              <div class="card-img-wrap"><img src="assets/img/Touch-Screen-group.jpg" alt="Touchscreens" loading="lazy" /></div>
+              <div class="card-body"><h3>Touchscreens Overview</h3><span class="read-more">View Details →</span></div>
+            </a>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-3">
+            <a href="oled-touchscreen-technology.html" class="card-product">
+              <div class="card-img-wrap"><img src="assets/img/OLED-touch-group-sm.jpg" alt="OLED Touchscreen Technology" loading="lazy" /></div>
+              <div class="card-body"><h3>OLED Touchscreen Technology</h3><span class="read-more">View Details →</span></div>
+            </a>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-3">
+            <a href="product-tft-lcd-module-customisation.html" class="card-product">
+              <div class="card-img-wrap"><img src="assets/img/WF40CTYAQMNG10.jpg" alt="TFT LCD Module Customisation" loading="lazy" /></div>
+              <div class="card-body"><h3>TFT Module Customisation</h3><span class="read-more">View Details →</span></div>
+            </a>
+          </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-navy py-5">
+    <div class="container text-center">
+      <h2 class="fw-bold mb-3" style="font-family:'Outfit',sans-serif;">Need a Custom Solution?</h2>
+      <p style="color:rgba(210,228,245,.75);max-width:560px;margin:0 auto 1.75rem;">
+        Our engineering team can help specify or develop a custom solution for your exact requirements.
+      </p>
+      <a href="contact.html" class="btn btn-teal btn-lg px-5">Talk to Our Engineers</a>
+    </div>
+  </section>
+
+
+  <!-- FOOTER -->
+  <footer class="site-footer pt-5 pb-4">
+    <div class="container">
+      <div class="row g-5">
+        <div class="col-12 col-md-6 col-lg-3 footer-brand">
+          <img src="assets/Plus_Opto_logo_dark_bg.jpg" alt="Plus Opto" height="53" class="mb-3" />
+          <p>Established in 1994 as a specialist supplier of optoelectronic components. Quality, customer service and technical support.</p>
+          <div class="footer-social mt-2">
+            <a href="https://x.com/plusopto" target="_blank" rel="noopener" aria-label="Plus Opto on X">
+              <i class="bi bi-twitter-x"></i>
+            </a>
+            <a href="https://www.linkedin.com/company/plus-opto-ltd/" target="_blank" rel="noopener" aria-label="Plus Opto on LinkedIn">
+              <i class="bi bi-linkedin"></i>
+            </a>
+          </div>
+          <div class="footer-enews">
+            <hr />
+            <span class="label">Get our e-news</span>
+            <form class="footer-enews-form" action="https://eepurl.com/iMP-aY" method="get" target="_blank" rel="noopener">
+              <input type="email" name="email" placeholder="you@company.com" aria-label="Email address" required />
+              <button type="submit" aria-label="Subscribe"><i class="bi bi-arrow-right"></i></button>
+            </form>
+          </div>
+        </div>
+        <div class="col-6 col-md-3 col-lg-2">
+          <h4>Products</h4>
+          <ul class="list-unstyled">
+          <li class="mb-2"><a href="category-display-solutions.html">Display Solutions</a></li>
+          <li class="mb-2"><a href="category-led-components.html">LED Components</a></li>
+          <li class="mb-2"><a href="category-led-drivers.html">LED Drivers</a></li>
+          <li class="mb-2"><a href="category-led-controllers.html">LED Controllers</a></li>
+          <li class="mb-2"><a href="category-led-assemblies.html">LED Assemblies &amp; Light Engines</a></li>
+          <li class="mb-2"><a href="category-connected-lighting.html">Connected Lighting</a></li>
+          <li class="mb-2"><a href="category-led-interconnection.html">LED Interconnection</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-md-3 col-lg-2">
+          <h4>Company</h4>
+          <ul class="list-unstyled">
+            <li class="mb-2"><a href="about.html">About Us</a></li>
+            <li class="mb-2"><a href="blog.html">News &amp; Blog</a></li>
+            <li class="mb-2"><a href="contact.html">Contact Us</a></li>
+            <li class="mb-2"><a href="terms.html">Terms &amp; Conditions</a></li>
+            <li class="mb-2"><a href="privacy.html">Privacy Policy</a></li>
+            <li class="mb-2"><a href="legal-information.html">Legal Information</a></li>
+          </ul>
+        </div>
+        <div class="col-12 col-md-6 col-lg-3">
+          <h4>Contact</h4>
+          <ul class="list-unstyled">
+            <li class="footer-contact-item mb-3"><i class="bi bi-telephone-fill"></i><a href="tel:+441942671122">+44 (0) 1942 671122</a></li>
+            <li class="footer-contact-item mb-3"><i class="bi bi-envelope-fill"></i><a href="mailto:sales@plusopto.co.uk">sales@plusopto.co.uk</a></li><li class="footer-contact-item mb-3"><i class="bi bi-envelope-fill"></i><a href="mailto:accounts@plusopto.co.uk">accounts@plusopto.co.uk</a></li>
+            <li class="footer-contact-item"><i class="bi bi-geo-alt-fill"></i><span>Leigh, Lancashire, UK</span></li>
+          </ul>
+        </div>
+      </div>
+      <hr class="footer-divider" />
+      <p class="mb-1 text-center text-md-start" style="font-size:.75rem;color:rgba(255,255,255,.6);">Registered in England &amp; Wales 02987120 | VAT Number: GB 732 4193 48</p>
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-2 footer-bottom">
+        <p class="mb-0">&copy; 2026 Plus Opto. All rights reserved.</p>
+        <p class="mb-0">The Optoelectronic Specialists</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
