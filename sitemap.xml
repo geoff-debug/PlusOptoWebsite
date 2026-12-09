@@ -67,12 +67,6 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://www.plusopto.com/blog-intro-plastic-optical-fibre</loc>
-    <lastmod>2026-09-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://www.plusopto.com/blog-post-signify-linear-light-engines</loc>
     <lastmod>2026-09-15</lastmod>
     <changefreq>monthly</changefreq>
@@ -116,12 +110,6 @@
   </url>
   <url>
     <loc>https://www.plusopto.com/category-displays-indicators</loc>
-    <lastmod>2026-09-15</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.plusopto.com/category-fibre-optics</loc>
     <lastmod>2026-09-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -1280,7 +1268,7 @@
   </url>
   <url>
     <loc>https://www.plusopto.com/product-pof-cable-1m</loc>
-    <lastmod>2026-09-15</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
